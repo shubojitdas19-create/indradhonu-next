@@ -23,7 +23,7 @@ export function MobileActionBar() {
           <span className="sr-only">Chat on WhatsApp</span>
         </a>
         <Link
-          href="#admissions"
+          href="/#admissions"
           className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary text-[0.95rem] font-semibold text-primary-foreground shadow-md shadow-primary/20"
         >
           Enrol Now

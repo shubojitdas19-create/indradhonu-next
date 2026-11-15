@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MapPin, Phone, ShoppingBag, Store } from "lucide-react";
+import { MapPin, Phone, Store } from "lucide-react";
+import { DemoCartLink } from "@/components/demo-cart-link";
 import { BrandMark } from "@/components/brand-mark";
 import { MobileMenu } from "@/components/mobile-menu";
 import { navLinks, site } from "@/lib/site";
@@ -15,18 +16,18 @@ function FacebookIcon({ className }: { className?: string }) {
 function UtilityBar() {
   return (
     <div className="bg-foreground text-background">
-      <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-4 px-4 text-[0.72rem] sm:px-6 sm:text-xs lg:px-8">
+      <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 text-xs md:px-8">
         <p className="flex min-w-0 items-center gap-2">
           <span className="relative flex size-2 shrink-0" aria-hidden="true">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold opacity-75" />
             <span className="relative inline-flex size-2 rounded-full bg-gold" />
           </span>
-          <span className="font-bangla text-[0.78rem] text-gold">ভর্তি চলছে</span>
+          <span className="font-bangla text-[0.8rem] text-gold">ভর্তি চলছে</span>
           <span className="truncate text-background/80">
             <span className="hidden sm:inline">Admissions open — </span>Studio &amp; online classes
           </span>
         </p>
-        <div className="flex shrink-0 items-center gap-4 text-background/80 sm:gap-5">
+        <div className="flex shrink-0 items-center gap-5 text-background/80">
           <span className="hidden items-center gap-1.5 lg:flex">
             <MapPin className="size-3.5" aria-hidden="true" />
             {site.addressShort}
@@ -60,7 +61,7 @@ export function SiteHeader() {
       <UtilityBar />
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
         <div className="rainbow-rule h-[3px] w-full" aria-hidden="true" />
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 md:h-[4.25rem] sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-4 md:h-20 md:px-8">
           <BrandMark />
 
           <nav aria-label="Primary" className="hidden lg:block">
@@ -69,7 +70,7 @@ export function SiteHeader() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group relative block overflow-hidden rounded-full px-3.5 py-1.5 text-[0.92rem] font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                    className="group relative block overflow-hidden rounded-full px-4 py-2 text-[0.95rem] font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-[160%]">
                       {link.label}
@@ -88,22 +89,16 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2 md:gap-3">
             <Link
-              href="#shop"
-              className="hidden items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1.5 text-xs font-medium text-secondary transition hover:-translate-y-0.5 hover:bg-secondary/15 sm:text-sm md:flex"
+              href="/shop"
+              className="hidden items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-4 py-2 text-sm font-medium text-secondary transition hover:-translate-y-0.5 hover:bg-secondary/15 md:flex"
             >
               <Store className="size-4" aria-hidden="true" />
               Student Shop
             </Link>
-            <Link
-              href="#cart"
-              aria-label="Cart, 0 items"
-              className="relative flex size-10 items-center justify-center rounded-full text-foreground transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring sm:size-11"
-            >
-              <ShoppingBag className="size-5" aria-hidden="true" />
-            </Link>
+            <DemoCartLink />
             <Link
               href="#admissions"
-              className="hidden items-center rounded-full bg-primary px-4.5 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:text-sm sm:flex"
+              className="hidden items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:flex"
             >
               Enrol Now
             </Link>
