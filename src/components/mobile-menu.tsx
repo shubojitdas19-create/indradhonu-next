@@ -91,7 +91,7 @@ export function MobileMenu() {
               ))}
               <li>
                 <Link
-                  href="#shop"
+                  href="/shop"
                   onClick={close}
                   className="flex items-center justify-between py-4 text-secondary"
                 >
@@ -107,7 +107,7 @@ export function MobileMenu() {
 
           <div className="mt-auto space-y-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-8">
             <Link
-              href="#admissions"
+              href="/#admissions"
               onClick={close}
               className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-gold text-base font-semibold text-gold-foreground"
             >

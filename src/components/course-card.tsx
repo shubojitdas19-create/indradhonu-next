@@ -5,7 +5,7 @@ import { useRef, type MouseEvent } from "react";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { CourseGroup } from "@/lib/course-catalog";
 
-export function CourseCard({ course, onEnquire }: { course: CourseGroup; onEnquire: () => void }) {
+export function CourseCard({ course, onEnquire }: { course: CourseGroup; onEnquire: (courseId?: string) => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
@@ -13,6 +13,8 @@ export function CourseCard({ course, onEnquire }: { course: CourseGroup; onEnqui
       event.currentTarget.close();
     }
   }
+
+  const primaryOfferingId = course.offerings[0]?.id || course.id;
 
   return (
     <li className="min-w-0">
@@ -117,7 +119,7 @@ export function CourseCard({ course, onEnquire }: { course: CourseGroup; onEnqui
               type="button"
               onClick={() => {
                 dialogRef.current?.close();
-                onEnquire();
+                onEnquire(primaryOfferingId);
               }}
               className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >

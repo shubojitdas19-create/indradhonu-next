@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { CourseCard } from "@/components/course-card";
 import { CourseEnquiryForm } from "@/components/course-enquiry-form";
@@ -9,6 +9,12 @@ import { X } from "lucide-react";
 
 export function CoursesSection() {
   const enquiryDialogRef = useRef<HTMLDialogElement>(null);
+  const [enquiryCourseId, setEnquiryCourseId] = useState<string | null>(null);
+
+  function handleOpenEnquiry(courseId?: string) {
+    setEnquiryCourseId(courseId ?? null);
+    enquiryDialogRef.current?.showModal();
+  }
 
   function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) {
@@ -18,6 +24,7 @@ export function CoursesSection() {
 
   return (
     <section id="courses" aria-labelledby="courses-title" className="paper-grain relative scroll-mt-20 overflow-hidden bg-background">
+      <div id="admissions" className="scroll-mt-24" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 py-6 sm:py-8 md:px-8 lg:py-10">
         <div className="mb-6 flex flex-col gap-4 sm:mb-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
@@ -43,7 +50,7 @@ export function CoursesSection() {
 
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {courseCatalog.map((course) => (
-            <CourseCard key={course.id} course={course} onEnquire={() => enquiryDialogRef.current?.showModal()} />
+            <CourseCard key={course.id} course={course} onEnquire={handleOpenEnquiry} />
           ))}
         </ul>
 
@@ -59,7 +66,7 @@ export function CoursesSection() {
           </div>
           <button
             type="button"
-            onClick={() => enquiryDialogRef.current?.showModal()}
+            onClick={() => handleOpenEnquiry()}
             aria-haspopup="dialog"
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:w-auto"
           >
@@ -101,7 +108,7 @@ export function CoursesSection() {
             </p>
 
             <div className="mt-5">
-              <CourseEnquiryForm />
+              <CourseEnquiryForm key={enquiryCourseId || "default"} initialCourseId={enquiryCourseId} />
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@ export const site = {
 export const navLinks = [
   { href: "/#courses", label: "Courses", bn: "কোর্স" },
   { href: "/#admissions", label: "Admissions", bn: "ভর্তি" },
-  { href: "/#gallery", label: "Gallery", bn: "গ্যালারি" },
+  { href: "/gallery", label: "Gallery", bn: "গ্যালারি" },
   { href: "/faculty", label: "Faculty", bn: "শিক্ষক" },
   { href: "/about", label: "About", bn: "আমাদের কথা" },
 ] as const;

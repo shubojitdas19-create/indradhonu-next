@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { RotatingBadge } from "@/components/hero/rotating-badge";
 
 function ArtTile({
@@ -7,6 +8,7 @@ function ArtTile({
   en,
   bn,
   sizes,
+  href,
   className = "",
 }: {
   src: string;
@@ -14,9 +16,10 @@ function ArtTile({
   en: string;
   bn: string;
   sizes: string;
+  href?: string;
   className?: string;
 }) {
-  return (
+  const content = (
     <figure
       className={`group relative flex-1 overflow-hidden rounded-2xl bg-muted shadow-lg shadow-foreground/10 ring-1 ring-foreground/5 ${className}`}
     >
@@ -35,6 +38,16 @@ function ArtTile({
       </figcaption>
     </figure>
   );
+
+  if (href) {
+    return (
+      <Link href={href} className="flex-1 flex flex-col transition hover:-translate-y-0.5">
+        {content}
+      </Link>
+    );
+  }
+
+  return content;
 }
 
 export function HeroGallery() {
@@ -68,6 +81,7 @@ export function HeroGallery() {
             en="Kalighat Pat"
             bn="কালীঘাট পট"
             sizes="(min-width: 1024px) 14rem, 38vw"
+            href="/shop/goddess-with-lotus-kalighat-pat"
           />
           <ArtTile
             src="/images/art-watercolour.png"
@@ -75,6 +89,7 @@ export function HeroGallery() {
             en="Water Colour"
             bn="জলরং"
             sizes="(min-width: 1024px) 14rem, 38vw"
+            href="/shop/bengal-river-at-dusk"
           />
         </div>
       </div>

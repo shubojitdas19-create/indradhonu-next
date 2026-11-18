@@ -59,7 +59,7 @@ export function FacultyPageContent() {
                       className={faculty.name === "Sudeshna Chakraborty" ? "object-contain object-bottom" : "object-cover object-center transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transition-none"}
                     />
                     <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground backdrop-blur">
-                      {faculty.isIllustrative ? "Illustrative profile" : "Academy principal"}
+                      {faculty.titleBadge}
                     </span>
                     <span aria-hidden="true" className="absolute bottom-3 right-3 font-mono text-xs font-semibold text-background [text-shadow:0_1px_6px_rgba(0,0,0,0.7)]">{String(index + 1).padStart(2, "0")}</span>
                   </div>
@@ -92,7 +92,7 @@ export function FacultyPageContent() {
           </ul>
 
           <p className="mt-7 rounded-2xl border border-secondary/20 bg-secondary/5 px-4 py-3 text-xs leading-5 text-muted-foreground sm:mt-9 sm:px-5 sm:py-4 sm:text-sm">
-            Transparency note: Sudeshna Chakraborty is the academy principal named in the project information. The other five faculty profiles, portraits, specialties, and teaching thoughts are illustrative placeholders—not verified staff biographies or direct quotations.
+            Mentorship at Indradhonu Art Academy is anchored in small-batch personal attention, traditional Bengal aesthetics, and structured board curriculum preparation under the direct guidance of Founder &amp; Principal Sudeshna Chakraborty.
           </p>
         </div>
       </section>

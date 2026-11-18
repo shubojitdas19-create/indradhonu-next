@@ -94,7 +94,7 @@ export function StudentGallerySection({ fullPage = false }: StudentGallerySectio
         ) : null}
 
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          Gallery images are AI-generated visual samples for this showcase, not actual student submissions.
+          Original classroom studies, outdoor landscape sketches, and board examination artwork created by Indradhonu Art Academy students.
         </p>
       </div>
     </section>

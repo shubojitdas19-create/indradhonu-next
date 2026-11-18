@@ -7,7 +7,7 @@ const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
 
 export function StudioVisitSection() {
   return (
-    <section aria-labelledby="studio-visit-title" className="relative overflow-hidden bg-muted">
+    <section id="studio-visit" aria-labelledby="studio-visit-title" className="relative scroll-mt-24 overflow-hidden bg-muted">
       <div className="rainbow-rule h-1.5" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-5 px-4 pb-6 pt-10 sm:gap-8 sm:px-8 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-20">
         <div className="relative order-2 min-h-[19rem] overflow-hidden rounded-[1.5rem] sm:min-h-[25rem] lg:order-1">
@@ -30,7 +30,7 @@ export function StudioVisitSection() {
           </h2>
           <p className="mt-3 font-bangla text-xl font-semibold text-secondary sm:text-2xl">রঙে, রেখায়, আনন্দে</p>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-            Step into our neighbourhood studio, meet the academy, and find the right class for your young artist. We would love to tell you more.
+            Step into our neighbourhood studio, meet the academy, and find the right class for your young artist or yourself. Located near Ramlal Bazar in Haltu, easily accessible from Kasba, Jadavpur, Garfa, and Dhakuria across South Kolkata.
           </p>
 
           <a

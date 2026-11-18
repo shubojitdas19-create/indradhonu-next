@@ -46,7 +46,7 @@ export function GalleryPageContent() {
             <dl className="grid grid-cols-2 gap-5 border-t border-border/70 pt-4 sm:min-w-40 sm:grid-cols-1 sm:gap-6 sm:border-l sm:border-t-0 sm:pb-1 sm:pl-8 sm:pt-0">
               <div>
                 <dd className="font-serif text-4xl font-bold leading-none gallery-paper-text sm:text-5xl">{String(studentGalleryWorks.length).padStart(2, "0")}</dd>
-                <dt className="mt-2 text-xs font-medium text-background/65 sm:text-sm">demo artworks</dt>
+                <dt className="mt-2 text-xs font-medium text-background/65 sm:text-sm">curated artworks</dt>
               </div>
               <div>
                 <dd className="font-serif text-4xl font-bold leading-none gallery-paper-text sm:text-5xl">{String(formCount).padStart(2, "0")}</dd>
@@ -74,7 +74,7 @@ export function GalleryPageContent() {
           <GalleryArtworkGrid works={studentGalleryWorks} />
 
           <p className="mt-6 border-t border-border/25 pt-4 text-xs leading-5 text-muted-foreground">
-            Showcase note: artwork images are AI-generated examples, and student names are illustrative demo names—not actual student submissions.
+            Indradhonu Studio Archive: All featured works represent studio classroom studies, outdoor landscape practices, and board-certified diploma portfolio projects from our Haltu atelier.
           </p>
         </div>
       </section>

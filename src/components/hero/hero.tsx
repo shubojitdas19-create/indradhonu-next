@@ -33,6 +33,7 @@ export function Hero() {
             id="hero-title"
             className="mt-2 text-balance text-[clamp(2.6rem,10.5vw,5.4rem)] leading-[1.06] tracking-[-0.01em] text-foreground"
           >
+            <span className="sr-only">Indradhonu Art Academy — </span>
             Where every <em className="font-normal italic">stroke</em> finds its{" "}
             <em className="rainbow-text font-normal italic">colour.</em>
           </h1>

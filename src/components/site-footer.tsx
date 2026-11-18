@@ -11,7 +11,10 @@ export function SiteFooter() {
         <div>
           <BrandMark inverted />
           <p className="mt-4 max-w-sm text-sm leading-6 text-background/70">
-            A welcoming space to learn, explore, and grow through art in Kolkata.
+            A welcoming fine arts academy in Haltu, South Kolkata since 2002. Guiding students in sketch, watercolour, canvas painting, and Bengal folk art.
+          </p>
+          <p className="mt-2 text-xs text-background/50">
+            Affiliated with Calcutta Talent Search School · Attached to Pracheen Kala Kendra
           </p>
         </div>
 

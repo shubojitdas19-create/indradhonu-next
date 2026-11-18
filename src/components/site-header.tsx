@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapPin, Phone, Store } from "lucide-react";
-import { DemoCartLink } from "@/components/demo-cart-link";
+import { CartButton } from "@/components/cart/cart-button";
 import { BrandMark } from "@/components/brand-mark";
 import { MobileMenu } from "@/components/mobile-menu";
 import { navLinks, site } from "@/lib/site";
@@ -95,9 +95,9 @@ export function SiteHeader() {
               <Store className="size-4" aria-hidden="true" />
               Student Shop
             </Link>
-            <DemoCartLink />
+            <CartButton />
             <Link
-              href="#admissions"
+              href="/#admissions"
               className="hidden items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:flex"
             >
               Enrol Now

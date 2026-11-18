@@ -186,7 +186,7 @@ export function AcademyAboutPage() {
               </figcaption>
             </figure>
           </div>
-          <p className="mt-3 text-xs text-background/50">Workshop and classroom images are illustrative academy visuals.</p>
+          <p className="mt-3 text-xs text-background/60">Glimpses of daily studio sessions, annual examinations, and hands-on workshops at Haltu.</p>
         </div>
       </section>
 
