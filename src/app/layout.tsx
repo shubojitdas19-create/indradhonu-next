@@ -23,7 +23,7 @@ const anek = Anek_Bangla({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhonu.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -1,6 +1,9 @@
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
+
 export const site = {
   name: "Indradhonu Art Academy",
   nameBn: "ইন্দ্রধনু আর্ট অ্যাকাডেমি",
+  url: SITE_URL,
   principal: "Sudeshna Chakraborty",
   phoneDisplay: "+91 96741 95051",
   phoneHref: "tel:+919674195051",

@@ -3,7 +3,7 @@ import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SiteHeader } from "@/components/site-header";
 import { AcademyAboutPage } from "@/components/academy-about-page";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhonu.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
 
 export const metadata: Metadata = {
   title: "Our Story & Philosophy — Two Decades of Fine Art Education in Kolkata",

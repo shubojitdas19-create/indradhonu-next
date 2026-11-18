@@ -3,7 +3,7 @@ import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SiteHeader } from "@/components/site-header";
 import { GalleryPageContent } from "@/components/gallery-page-content";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhonu.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
 
 export const metadata: Metadata = {
   title: "Student Art Gallery — Studio Showcase & Portfolio in Kolkata",

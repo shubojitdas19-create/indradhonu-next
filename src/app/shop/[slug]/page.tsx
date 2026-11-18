@@ -8,7 +8,7 @@ import { ArtworkProductClient } from "./artwork-product-client";
 
 export const instant = false;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhonu.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
 
 type PageProps = {
   params: Promise<{ slug: string }>;

@@ -6,7 +6,7 @@ import { getStoreCategories, getStoreProducts } from "@/lib/api/client";
 
 export const instant = false;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhonu.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
 
 export const metadata: Metadata = {
   title: "Student Art Shop — Original Paintings & Crafts in Kolkata",
