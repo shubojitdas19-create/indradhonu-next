@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MobileActionBar } from "@/components/mobile-action-bar";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { GalleryPageContent } from "@/components/gallery-page-content";
 
@@ -8,7 +9,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
 export const metadata: Metadata = {
   title: "Student Art Gallery — Studio Showcase & Portfolio in Kolkata",
   description:
-    "Explore authentic student artwork, pencil sketches, watercolours, Kalighat pat, and crafts created by learners at Indradhonu Art Academy in Haltu, Kolkata.",
+    "Explore 27 authentic student artworks, pencil sketches, oil pastels, folk art, and studio watercolours from Indradhonu Art Academy in Haltu, Kolkata.",
   keywords: [
     "art gallery Kolkata",
     "student art exhibition Kolkata",
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
     url: "/gallery",
     images: [
       {
-        url: "/images/student-gallery-bengal.png",
-        width: 1200,
-        height: 630,
+        url: encodeURI("/images/gallery/WhatsApp Image 2026-11-18 at 11.26.18 AM.jpeg"),
+        width: 1280,
+        height: 1039,
         alt: "Student Gallery - Indradhonu Art Academy, Kolkata",
       },
     ],
@@ -38,8 +39,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Student Art Gallery | Indradhonu Art Academy",
-    description: "Authentic student artwork from Indradhonu Art Academy, Kolkata.",
-    images: ["/images/student-gallery-bengal.png"],
+    description: "Authentic student artwork and studio watercolours from Indradhonu Art Academy, Kolkata.",
+    images: [encodeURI("/images/gallery/WhatsApp Image 2026-11-18 at 11.26.18 AM.jpeg")],
   },
 };
 
@@ -66,8 +67,8 @@ export default function GalleryPage() {
   const galleryJsonLd = {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
-    name: "Indradhonu Art Academy Student Gallery",
-    description: "Curated fine arts and crafts portfolio created by students under mentorship at Indradhonu Art Academy, Haltu, Kolkata.",
+    name: "Indradhonu Art Academy Student & Studio Gallery",
+    description: "Curated showcase of student artworks and watercolour masterworks created at Indradhonu Art Academy, Haltu, Kolkata.",
     url: `${SITE_URL}/gallery`,
   };
 
@@ -85,6 +86,7 @@ export default function GalleryPage() {
       <main className="flex-1 pb-24 md:pb-0">
         <GalleryPageContent />
       </main>
+      <SiteFooter />
       <MobileActionBar />
     </>
   );

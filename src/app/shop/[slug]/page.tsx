@@ -14,6 +14,11 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+function toAbsoluteUrl(rawUrl: string) {
+  if (rawUrl.startsWith("http")) return encodeURI(rawUrl);
+  return `${SITE_URL}${encodeURI(rawUrl)}`;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getStoreProductBySlug(slug);
@@ -21,25 +26,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!product) {
     return {
       title: "Artwork Not Found",
-      description: "The requested student artwork could not be found.",
+      description: "The requested original artwork could not be found.",
     };
   }
 
   const artist =
     product.specifications?.find((s) => s.label.toLowerCase() === "artist")?.value ||
-    "Indradhonu Student";
+    "Indradhonu Atelier";
 
-  const coverUrl = product.media?.[0]?.url
-    ? product.media[0].url.startsWith("http")
-      ? product.media[0].url
-      : `${SITE_URL}${product.media[0].url}`
-    : `${SITE_URL}/images/art-kalighat.png`;
+  const coverUrl = toAbsoluteUrl(product.media?.[0]?.url || "/images/art-kalighat.png");
 
   return {
-    title: `${product.name} — Art by ${artist}`,
+    title: `${product.name} — Original Art by ${artist}`,
     description:
       product.description ||
-      `Original ${product.category?.name || "student artwork"} created by ${artist} at Indradhonu Art Academy, Haltu, Kolkata. Available with Certificate of Authenticity.`,
+      `Original ${product.category?.name || "artwork"} by ${artist} at Indradhonu Art Academy, Haltu, Kolkata. Enquire on WhatsApp for pricing and framing options.`,
     alternates: {
       canonical: `/shop/${slug}`,
     },
@@ -47,13 +48,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       url: `/shop/${slug}`,
       siteName: "Indradhonu Art Academy",
-      title: `${product.name} — Student Artwork | Indradhonu Art Academy`,
-      description: `Original painting: ${product.name} by ${artist}. Certified provenance from Indradhonu Art Academy, Kolkata.`,
+      title: `${product.name} — ${artist} | Indradhonu Art Academy`,
+      description: `Original ${product.category?.name || "artwork"} from Indradhonu Art Academy, Kolkata. Ask price and availability directly on WhatsApp.`,
       images: [
         {
           url: coverUrl,
-          width: 800,
-          height: 800,
+          width: 1000,
+          height: 1200,
           alt: product.name,
         },
       ],
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: "summary_large_image",
       title: `${product.name} | Indradhonu Art Academy`,
-      description: `Original artwork by ${artist} (${product.category?.name || "Fine Arts"}).`,
+      description: `Original artwork by ${artist} (${product.category?.name || "Fine Arts"}). Ask price on WhatsApp.`,
       images: [coverUrl],
     },
   };
@@ -75,10 +76,9 @@ export default async function ArtworkProductPage({ params }: PageProps) {
     notFound();
   }
 
-  // Fetch related artworks from the same category
   const categorySlug = product.category?.slug || undefined;
   const [allRelated, allReviews] = await Promise.all([
-    getStoreProducts(categorySlug),
+    getStoreProducts(categorySlug, 60),
     getStoreReviews(),
   ]);
 
@@ -86,38 +86,35 @@ export default async function ArtworkProductPage({ params }: PageProps) {
 
   const artist =
     product.specifications?.find((s) => s.label.toLowerCase() === "artist")?.value ||
-    "Indradhonu Student";
+    "Indradhonu Atelier";
+  const medium =
+    product.specifications?.find((s) => s.label.toLowerCase() === "medium")?.value ||
+    product.category?.name ||
+    "Fine Arts";
 
-  const coverUrl = product.media?.[0]?.url
-    ? product.media[0].url.startsWith("http")
-      ? product.media[0].url
-      : `${SITE_URL}${product.media[0].url}`
-    : `${SITE_URL}/images/art-kalighat.png`;
+  const coverUrl = toAbsoluteUrl(product.media?.[0]?.url || "/images/art-kalighat.png");
 
-  // Schema.org Product & Breadcrumb JSON-LD
-  const productJsonLd = {
+  // Schema.org VisualArtwork JSON-LD (no price listed; enquiry-based acquisition)
+  const artworkJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "VisualArtwork",
     name: product.name,
-    image: [coverUrl],
-    description: product.description || `Original student artwork: ${product.name} by ${artist}`,
-    sku: product.id,
-    brand: {
-      "@type": "Brand",
-      name: "Indradhonu Student Atelier",
+    image: (product.media && product.media.length > 0 ? product.media : [{ url: coverUrl }]).map((m) =>
+      toAbsoluteUrl(m.url)
+    ),
+    description: product.description || `Original artwork: ${product.name} by ${artist}`,
+    artform: product.category?.name || "Original Painting & Craft",
+    artMedium: medium,
+    url: `${SITE_URL}/shop/${slug}`,
+    creator: {
+      "@type": "Person",
+      name: artist,
     },
-    offers: {
-      "@type": "Offer",
-      url: `${SITE_URL}/shop/${slug}`,
-      priceCurrency: "INR",
-      price: Number(product.basePrice),
-      priceValidUntil: "2027-12-31",
-      itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "EducationalOrganization",
-        name: "Indradhonu Art Academy",
-      },
+    provider: {
+      "@type": "EducationalOrganization",
+      name: "Indradhonu Art Academy",
+      url: SITE_URL,
+      telephone: "+919674195051",
     },
   };
 
@@ -134,7 +131,7 @@ export default async function ArtworkProductPage({ params }: PageProps) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Student Shop",
+        name: "Art & Craft Shop",
         item: `${SITE_URL}/shop`,
       },
       {
@@ -156,7 +153,7 @@ export default async function ArtworkProductPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(artworkJsonLd) }}
       />
       <script
         type="application/ld+json"

@@ -50,7 +50,7 @@ export function GalleryPageContent() {
               </div>
               <div>
                 <dd className="font-serif text-4xl font-bold leading-none gallery-paper-text sm:text-5xl">{String(formCount).padStart(2, "0")}</dd>
-                <dt className="mt-2 text-xs font-medium text-background/65 sm:text-sm">art forms</dt>
+                <dt className="mt-2 text-xs font-medium text-background/65 sm:text-sm">collections</dt>
               </div>
             </dl>
           </div>

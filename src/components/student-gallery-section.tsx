@@ -42,7 +42,7 @@ export function StudentGallerySection({ fullPage = false }: StudentGallerySectio
               href="/shop"
               className="inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-border bg-card px-4 py-2 text-sm font-bold text-foreground transition hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:self-auto"
             >
-              Visit the student shop
+              Visit the art shop
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           ) : null}
@@ -64,11 +64,13 @@ export function StudentGallerySection({ fullPage = false }: StudentGallerySectio
                   alt={work.imageAlt}
                   fill
                   sizes={index === 0 ? "(min-width: 768px) 50vw, 92vw" : "(min-width: 768px) 25vw, 46vw"}
-                  className="object-cover transition duration-700 ease-out group-hover:scale-105"
+                  className={`object-cover transition duration-700 ease-out group-hover:scale-105 ${
+                    work.category === "student-showcase" ? "object-top" : "object-center"
+                  }`}
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/5 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-foreground/95 via-foreground/55 to-transparent"
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 p-3.5 text-background sm:p-5">
                   <span className="font-serif text-lg font-bold leading-tight sm:text-xl">{work.title}</span>
@@ -87,7 +89,7 @@ export function StudentGallerySection({ fullPage = false }: StudentGallerySectio
               href="/gallery"
               className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              Explore the full gallery
+              Explore all {studentGalleryWorks.length} gallery works
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </Link>
           </div>

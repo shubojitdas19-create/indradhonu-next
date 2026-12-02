@@ -97,7 +97,7 @@ export function MobileMenu() {
                 >
                   <span className="flex items-baseline gap-4">
                     <Store className="size-4 w-6 self-center" aria-hidden="true" />
-                    <span className="font-serif text-[2.1rem] italic leading-none">Student Shop</span>
+                    <span className="font-serif text-[2.1rem] italic leading-none">Art Shop</span>
                   </span>
                   <ArrowUpRight className="size-5" aria-hidden="true" />
                 </Link>

@@ -1,15 +1,22 @@
 import type { MetadataRoute } from "next";
 import { getStoreProducts } from "@/lib/api/client";
+import { studentGalleryWorks } from "@/lib/student-artwork";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://indradhanu.in";
 
+function encodeAbsolute(path: string) {
+  if (path.startsWith("http")) return encodeURI(path);
+  return `${BASE_URL}${encodeURI(path)}`;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = await getStoreProducts();
+  const products = await getStoreProducts(undefined, 60);
 
   const productUrls: MetadataRoute.Sitemap = products.map((product) => {
-    const images = product.media && product.media.length > 0
-      ? product.media.map((m) => (m.url.startsWith("http") ? m.url : `${BASE_URL}${m.url}`))
-      : [`${BASE_URL}/images/art-kalighat.png`];
+    const images =
+      product.media && product.media.length > 0
+        ? product.media.map((m) => encodeAbsolute(m.url))
+        : [`${BASE_URL}/images/art-kalighat.png`];
 
     return {
       url: `${BASE_URL}/shop/${product.slug}`,
@@ -39,23 +46,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "daily" as const,
       priority: 0.9,
-      images: [
-        `${BASE_URL}/images/art-kalighat.png`,
-        `${BASE_URL}/images/art-watercolour.png`,
-        `${BASE_URL}/images/bottle-art.png`,
-      ],
+      images: products.slice(0, 12).map((p) => encodeAbsolute(p.media?.[0]?.url || "/images/art-kalighat.png")),
     },
     {
       url: `${BASE_URL}/gallery`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.85,
-      images: [
-        `${BASE_URL}/images/student-gallery-bengal.png`,
-        `${BASE_URL}/images/student-gallery-folk.png`,
-        `${BASE_URL}/images/student-gallery-lake.png`,
-        `${BASE_URL}/images/student-gallery-river.png`,
-      ],
+      images: studentGalleryWorks.map((w) => encodeAbsolute(w.image)),
     },
     {
       url: `${BASE_URL}/faculty`,

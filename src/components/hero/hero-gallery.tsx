@@ -81,15 +81,15 @@ export function HeroGallery() {
             en="Kalighat Pat"
             bn="কালীঘাট পট"
             sizes="(min-width: 1024px) 14rem, 38vw"
-            href="/shop/goddess-with-lotus-kalighat-pat"
+            href="/shop/kalighat-pat-parvati-ganesha"
           />
           <ArtTile
             src="/images/art-watercolour.png"
             alt="Watercolour painting of a country boat on a Bengal river at dusk, pinned on the studio wall"
-            en="Water Colour"
-            bn="জলরং"
+            en="Studio Gallery"
+            bn="গ্যালারি"
             sizes="(min-width: 1024px) 14rem, 38vw"
-            href="/shop/bengal-river-at-dusk"
+            href="/gallery"
           />
         </div>
       </div>

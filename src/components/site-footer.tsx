@@ -25,7 +25,7 @@ export function SiteFooter() {
             </Link>
           ))}
           <Link href="/shop" className="inline-flex min-h-9 items-center gap-1 text-sm text-background/80 transition hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-            Student shop<ArrowUpRight className="size-3.5" aria-hidden="true" />
+            Art shop<ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         </nav>
 

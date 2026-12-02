@@ -63,7 +63,7 @@ export function Hero() {
               className="flex h-14 items-center justify-center gap-2 rounded-full border border-foreground/15 bg-card/70 px-7 text-base font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-foreground/30 hover:bg-card"
             >
               <Store className="size-4 text-secondary" aria-hidden="true" />
-              Shop Student Art
+              Browse Art Shop
             </Link>
           </div>
 

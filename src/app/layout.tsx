@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla, Manrope, Newsreader } from "next/font/google";
-import { CartDrawer } from "@/components/cart/cart-drawer";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -428,10 +427,10 @@ const faqJsonLd = {
     },
     {
       "@type": "Question",
-      name: "Can I buy original student paintings and artwork from Indradhonu Art Academy?",
+      name: "Can I buy original paintings, folk art, and handicrafts from Indradhonu Art Academy?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Original student artworks, watercolours, sketches, and Kalighat pat paintings can be purchased directly from our online Student Art Shop. Each piece includes a Certificate of Authenticity and 100% of proceeds fund student scholarship grants.",
+        text: "Yes. You can browse original canvas paintings, portraits, Kalighat pat, hand-painted silk sarees, cotton tote bags, and 3D relief bottle art in our Art & Craft Shop, then click 'Ask Price on WhatsApp' (+91 96741 95051) for current pricing, framing options, and safe Kolkata or pan-India shipping.",
       },
     },
   ],
@@ -464,7 +463,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-full flex flex-col">
         {children}
-        <CartDrawer />
       </body>
     </html>
   );

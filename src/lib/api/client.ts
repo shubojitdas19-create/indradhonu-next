@@ -103,7 +103,7 @@ export async function fetchStorefront(endpoint: string, options?: RequestInit) {
 }
 
 // 1. Fetch Products with Safe Fallback
-export async function getStoreProducts(categorySlug?: string, limit: number = 24): Promise<Product[]> {
+export async function getStoreProducts(categorySlug?: string, limit: number = 60): Promise<Product[]> {
   try {
     const query = new URLSearchParams();
     if (categorySlug && categorySlug !== "all") query.append("category", categorySlug);

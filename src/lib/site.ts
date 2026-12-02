@@ -17,6 +17,27 @@ export const site = {
   since: 2002,
 } as const;
 
+export function buildArtworkWhatsAppHref(
+  artworkName: string,
+  slug: string,
+  artist?: string,
+  medium?: string
+) {
+  const details = [
+    `Hello Indradhonu Art Academy, I would like to know the price and availability of this artwork:`,
+    ``,
+    `*Artwork:* ${artworkName}`,
+    artist ? `*Artist:* ${artist}` : null,
+    medium ? `*Medium:* ${medium}` : null,
+    `*Link:* ${SITE_URL}/shop/${slug}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const phoneDigits = site.phoneHref.replace("tel:", "").replace(/\D/g, "");
+  return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(details)}`;
+}
+
 export const navLinks = [
   { href: "/#courses", label: "Courses", bn: "কোর্স" },
   { href: "/#admissions", label: "Admissions", bn: "ভর্তি" },
